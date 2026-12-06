@@ -2,7 +2,9 @@ import re
 import joblib
 import pandas as pd
 import streamlit as st
-from deep_translator import GoogleTranslator
+
+# Fungsi Terjemahan Otomatis (Indonesia -> Inggris)
+from deep_translator import GoogleTranslator, MyMemoryTranslator
 
 # Compatibility patch jika versi scikit-learn berbeda dengan Colab
 import sklearn.compose._column_transformer as _ct
@@ -32,9 +34,6 @@ def clean_text(text: str) -> str:
     text = re.sub(r"[^a-z0-9\s]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
-
-# Fungsi Terjemahan Otomatis (Indonesia -> Inggris)
-from deep_translator import GoogleTranslator, MyMemoryTranslator
 
 # Kamus cadangan lokal jika API terjemahan online terkena rate limit / offline
 ID_EN_FALLBACK = {
